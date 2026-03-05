@@ -12,10 +12,7 @@
   --color-liturgy-purple: #4C1D95;
   --color-liturgy-green: #065F46;
   --color-liturgy-red: #991B1B;
-
-  /* 2. Map the primary color to that variable */
   --color-primary: var(--site-accent);
-
   --font-serif: "Lora", "Georgia", serif;
   --font-sans: "Inter", "system-ui", sans-serif;
 }
@@ -28,6 +25,8 @@
 
 @layer base {
   h1, h3, h4 { @apply font-serif text-stone-900; }
-  h2 { @apply text-primary font-serif; } /* Uses the dynamic variable */
+  /* h2 { @apply text-primary font-serif; }  */
+  /* Uses the dynamic variable */
+  h2 { color: var(--site-accent); font-family: var(--font-serif); }
   body { @apply font-sans text-stone-700 bg-stone-50; }
 }

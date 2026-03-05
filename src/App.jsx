@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import MassSchedule from './pages/MassSchedule';
 import Homilies from './pages/Homilies';
 import { useLiturgy } from './hooks/useLiturgy';
+import LiturgyDebugger from './components/ui/LiturgyDebugger';
 
 // This Layout component ensures the Navbar/Footer are always present
 const RootLayout = () => {
@@ -21,6 +22,7 @@ const RootLayout = () => {
         <Outlet /> 
       </main>
       <Footer />
+      <LiturgyDebugger />
     </div>
   );
 };

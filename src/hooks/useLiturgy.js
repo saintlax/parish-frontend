@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-
+/*** this works ok
 export const useLiturgy = () => {
   const [season, setSeason] = useState({
     name: 'Ordinary Time',
@@ -33,3 +33,27 @@ export const useLiturgy = () => {
 
   return season;
 };
+***/
+
+export const useLiturgy = () => {
+    // Get initial season from localStorage if it exists (for debugging)
+    const [debugSeason, setDebugSeason] = useState(localStorage.getItem('parish_debug_season'));
+  
+    const seasons = {
+      'Ordinary Time': { colorClass: 'theme-green', name: 'Ordinary Time' },
+      'Lent': { colorClass: 'theme-purple', name: 'Lent' },
+      'Advent': { colorClass: 'theme-purple', name: 'Advent' },
+      'Easter': { colorClass: 'theme-gold', name: 'Easter' },
+      'Pentecost': { colorClass: 'theme-red', name: 'Pentecost' }
+    };
+  
+    const currentSeason = seasons[debugSeason] || seasons['Ordinary Time'];
+  
+    return { 
+      ...currentSeason, 
+      setDebugSeason: (name) => {
+        localStorage.setItem('parish_debug_season', name);
+        window.location.reload(); // Reload to apply CSS variable shift
+      }
+    };
+  };
