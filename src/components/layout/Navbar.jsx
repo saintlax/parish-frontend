@@ -12,7 +12,7 @@ export default function Navbar() {
                     {/* <Church className="text-primary group-hover:rotate-12 transition-transform" size={28} /> */}
 
                     <Church className="text-primary group-hover:rotate-12 transition-transform" size={28} />
-                    <span className="font-serif text-xl font-bold tracking-tight text-stone-900">St. Jude Parish</span>
+                    <span className="font-serif text-xl font-bold tracking-tight text-stone-900">Queen of the Holy Rosary, Ugwuagor</span>
                 </Link>
 
                 <div className="hidden md:flex items-center gap-8 font-medium">
