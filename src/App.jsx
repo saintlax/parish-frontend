@@ -4,18 +4,26 @@ import Footer from './components/layout/Footer';
 import Home from './pages/Home';
 import MassSchedule from './pages/MassSchedule';
 import Homilies from './pages/Homilies';
+import { useLiturgy } from './hooks/useLiturgy';
 
 // This Layout component ensures the Navbar/Footer are always present
-const RootLayout = () => (
-  <div className="min-h-screen bg-stone-50 flex flex-col">
-    <Navbar />
-    <main className="flex-grow">
-      {/* Outlet is where the child pages (Home, Mass, etc.) render */}
-      <Outlet /> 
-    </main>
-    <Footer />
-  </div>
-);
+const RootLayout = () => {
+  const { colorClass, name } = useLiturgy();
+
+  return (
+    <div className={`${colorClass} min-h-screen transition-colors duration-1000`}>
+      <Navbar />
+      {/* Small subtle indicator of the season */}
+      <div className="bg-stone-100 text-[10px] text-center py-1 uppercase tracking-widest text-stone-400">
+        Current Liturgical Season: <span className="font-bold">{name}</span>
+      </div>
+      <main className="flex-grow">
+        <Outlet /> 
+      </main>
+      <Footer />
+    </div>
+  );
+};
 
 const router = createBrowserRouter([
   {

@@ -14,7 +14,7 @@ export default function MassCard({ time, type, priest, isLive }) {
       )}
       
       <div className="flex items-start gap-4">
-        <div className="p-3 bg-amber-50 rounded-lg text-amber-700">
+        <div className="p-3 bg-amber-50 rounded-lg text-primary">
           <Clock size={24} />
         </div>
         <div>
@@ -31,7 +31,7 @@ export default function MassCard({ time, type, priest, isLive }) {
           <User size={16} />
           <span className="text-sm italic">{priest}</span>
         </div>
-        <button className="text-amber-700 text-sm font-bold hover:underline">
+        <button className="text-primary text-sm font-bold hover:underline">
           View Details
         </button>
       </div>

@@ -10,7 +10,7 @@ export default function Home() {
           <h1 className="text-5xl md:text-7xl font-serif mb-6 leading-tight">Where Tradition Meets Community</h1>
           <p className="text-xl md:text-2xl font-light mb-10 text-stone-200">Join us for Liturgy in the heart of the city.</p>
           <div className="flex flex-col md:flex-row gap-4 justify-center">
-            <button className="bg-amber-600 px-8 py-4 rounded-full text-lg font-bold flex items-center justify-center gap-2 hover:translate-y-[-2px] transition-all">
+            <button className="bg-primary px-8 py-4 rounded-full text-lg font-bold flex items-center justify-center gap-2 hover:translate-y-[-2px] transition-all">
               Plan Your Visit <ArrowRight size={20} />
             </button>
           </div>
@@ -20,12 +20,12 @@ export default function Home() {
       {/* Quick Info Grid */}
       <section className="max-w-7xl mx-auto py-20 px-6 grid md:grid-cols-3 gap-12">
         <div className="text-center">
-          <MapPin className="mx-auto text-amber-600 mb-4" size={40} />
+          <MapPin className="mx-auto text-primary mb-4" size={40} />
           <h3 className="text-xl font-bold mb-2">Location</h3>
           <p className="text-stone-600 italic">123 Grace Way, Cathedral District</p>
         </div>
         <div className="text-center">
-          <Calendar className="mx-auto text-amber-600 mb-4" size={40} />
+          <Calendar className="mx-auto text-primary mb-4" size={40} />
           <h3 className="text-xl font-bold mb-2">Next Mass</h3>
           <p className="text-stone-600 italic">Sunday at 9:00 AM & 11:00 AM</p>
         </div>

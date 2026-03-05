@@ -1,27 +1,33 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
 @import "tailwindcss";
 
+/* 1. Initialize the variable at the root level */
+:root {
+  --site-accent: #065F46; /* Default to Green (Ordinary Time) */
+}
+
 @theme {
-  /* Parish Brand Colors */
   --color-parish-gold: #D4AF37;
   --color-parish-blue: #1E3A8A;
+  --color-liturgy-purple: #4C1D95;
+  --color-liturgy-green: #065F46;
+  --color-liturgy-red: #991B1B;
 
-  /* Liturgical Season Colors */
-  --color-liturgy-purple: #4C1D95; /* Advent/Lent */
-  --color-liturgy-green: #065F46;  /* Ordinary Time */
-  --color-liturgy-red: #991B1B;    /* Feast Days */
+  /* 2. Map the primary color to that variable */
+  --color-primary: var(--site-accent);
 
-  /* Typography */
   --font-serif: "Lora", "Georgia", serif;
   --font-sans: "Inter", "system-ui", sans-serif;
 }
 
-/* Base Styles for that Cathedral look */
+/* 3. Update the variables based on the class applied to RootLayout */
+.theme-green { --site-accent: var(--color-liturgy-green); }
+.theme-purple { --site-accent: var(--color-liturgy-purple); }
+.theme-red { --site-accent: var(--color-liturgy-red); }
+.theme-gold { --site-accent: var(--color-parish-gold); }
+
 @layer base {
-  h1, h2, h3, h4 {
-    @apply font-serif text-stone-900;
-  }
-  body {
-    @apply font-sans text-stone-700 bg-stone-50;
-  }
+  h1, h3, h4 { @apply font-serif text-stone-900; }
+  h2 { @apply text-primary font-serif; } /* Uses the dynamic variable */
+  body { @apply font-sans text-stone-700 bg-stone-50; }
 }

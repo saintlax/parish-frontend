@@ -2,26 +2,28 @@ import { Link, useLocation } from 'react-router-dom';
 import { Church, Menu, Heart } from 'lucide-react';
 
 export default function Navbar() {
-  const location = useLocation();
-  const isActive = (path) => location.pathname === path ? 'text-amber-600' : 'text-stone-600';
+    const location = useLocation();
+    const isActive = (path) => location.pathname === path ? 'text-primary' : 'text-stone-600';
 
-  return (
-    <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-200">
-      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group">
-          <Church className="text-amber-600 group-hover:rotate-12 transition-transform" size={28} />
-          <span className="font-serif text-xl font-bold tracking-tight text-stone-900">St. Jude Parish</span>
-        </Link>
+    return (
+        <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-200">
+            <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+                <Link to="/" className="flex items-center gap-2 group">
+                    {/* <Church className="text-primary group-hover:rotate-12 transition-transform" size={28} /> */}
 
-        <div className="hidden md:flex items-center gap-8 font-medium">
-          <Link to="/" className={`${isActive('/')} hover:text-amber-600`}>Home</Link>
-          <Link to="/schedule" className={`${isActive('/schedule')} hover:text-amber-600`}>Mass Times</Link>
-          <Link to="/homilies" className={`${isActive('/homilies')} hover:text-amber-600`}>Homilies</Link>
-          <button className="bg-amber-600 text-white px-5 py-2 rounded-full flex items-center gap-2 hover:bg-amber-700 transition-colors">
-            <Heart size={16} fill="currentColor" /> Give
-          </button>
-        </div>
-      </div>
-    </nav>
-  );
+                    <Church className="text-primary group-hover:rotate-12 transition-transform" size={28} />
+                    <span className="font-serif text-xl font-bold tracking-tight text-stone-900">St. Jude Parish</span>
+                </Link>
+
+                <div className="hidden md:flex items-center gap-8 font-medium">
+                    <Link to="/" className={`${isActive('/')} hover:text-primary`}>Home</Link>
+                    <Link to="/schedule" className={`${isActive('/schedule')} hover:text-primary`}>Mass Times</Link>
+                    <Link to="/homilies" className={`${isActive('/homilies')} hover:text-primary`}>Homilies</Link>
+                    <button className="bg-primary text-white px-5 py-2 rounded-full flex items-center gap-2 hover:bg-amber-700 transition-colors">
+                        <Heart size={16} fill="currentColor" /> Give
+                    </button>
+                </div>
+            </div>
+        </nav>
+    );
 }
