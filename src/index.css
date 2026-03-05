@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Parish Brand Colors */
+  --color-parish-gold: #D4AF37;
+  --color-parish-blue: #1E3A8A;
+
+  /* Liturgical Season Colors */
+  --color-liturgy-purple: #4C1D95; /* Advent/Lent */
+  --color-liturgy-green: #065F46;  /* Ordinary Time */
+  --color-liturgy-red: #991B1B;    /* Feast Days */
+
+  /* Typography */
+  --font-serif: "Lora", "Georgia", serif;
+  --font-sans: "Inter", "system-ui", sans-serif;
+}
+
+/* Base Styles for that Cathedral look */
+@layer base {
+  h1, h2, h3, h4 {
+    @apply font-serif text-stone-900;
+  }
+  body {
+    @apply font-sans text-stone-700 bg-stone-50;
+  }
+}
