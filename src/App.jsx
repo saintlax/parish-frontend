@@ -6,6 +6,9 @@ import MassSchedule from './pages/MassSchedule';
 import Homilies from './pages/Homilies';
 import { useLiturgy } from './hooks/useLiturgy';
 import LiturgyDebugger from './components/ui/LiturgyDebugger';
+import Records from './pages/Records';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
 
 // This Layout component ensures the Navbar/Footer are always present
 const RootLayout = () => {
@@ -22,7 +25,7 @@ const RootLayout = () => {
         <Outlet /> 
       </main>
       <Footer />
-      <LiturgyDebugger />
+      {/* <LiturgyDebugger /> */}
     </div>
   );
 };
@@ -35,6 +38,9 @@ const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: "schedule", element: <MassSchedule /> },
       { path: "homilies", element: <Homilies /> },
+      { path: "records", element: <Records /> },
+      { path: "register", element: <Register /> },
+      { path: "dashboard", element: <Dashboard /> },
     ],
   },
 ]);

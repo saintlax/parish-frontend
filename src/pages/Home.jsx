@@ -3,6 +3,7 @@ import ScheduleModule from '../components/liturgy/ScheduleModule';
 import PrayerWall from '../components/community/PrayerWall';
 import WeddingModule from '../components/sacraments/WeddingModule';
 import CommunionModule from '../components/liturgy/CommunionModule';
+import { Link } from 'react-router-dom';
 export default function Home() {
   return (
     <div>
@@ -63,13 +64,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <h2 className="text-center text-4xl mb-16">Sacramental Life</h2>
-        <CommunionModule />
-        <div className="mt-12">
-          <WeddingModule />
-        </div>
-      </section>
+      <Link to="/register">
+        <section className="max-w-7xl mx-auto px-6 py-20">
+          <h2 className="text-center text-4xl mb-16">Sacramental Life</h2>
+          <CommunionModule />
+          <div className="mt-12">
+            <WeddingModule />
+          </div>
+        </section>
+      </Link>
 
       {/* Quick Info Grid */}
       <section className="max-w-7xl mx-auto py-20 px-6 grid md:grid-cols-3 gap-12">

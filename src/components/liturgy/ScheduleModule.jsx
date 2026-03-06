@@ -1,8 +1,8 @@
 const schedule = {
     mass: [
       { day: 'Saturday', time: '5:00 PM', note: 'Vigil' },
-      { day: 'Sunday', time: '8:00 AM', note: 'Low Mass' },
-      { day: 'Sunday', time: '11:00 AM', note: 'High Mass' },
+      { day: 'Sunday', time: '8:00 AM', note: 'High Mass' },
+      { day: 'Sunday', time: '05:00 PM', note: 'Evening Mass' },
     ],
     confession: [
       { day: 'Saturday', time: '3:30 PM - 4:30 PM' },
