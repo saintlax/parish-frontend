@@ -4,6 +4,7 @@ import PrayerWall from '../components/community/PrayerWall';
 import WeddingModule from '../components/sacraments/WeddingModule';
 import CommunionModule from '../components/liturgy/CommunionModule';
 import { Link } from 'react-router-dom';
+import PrayerModule from '../components/community/PrayerModule';
 export default function Home() {
   return (
     <div>
@@ -73,6 +74,14 @@ export default function Home() {
           </div>
         </section>
       </Link>
+
+      <section className="bg-stone-50 py-20">
+        <div className="text-center mb-10">
+          <h2 className="text-4xl font-serif">Community Intentions</h2>
+          <p className="text-stone-500 mt-2">"For where two or three are gathered in my name, I am there."</p>
+        </div>
+        <PrayerModule />
+      </section>
 
       {/* Quick Info Grid */}
       <section className="max-w-7xl mx-auto py-20 px-6 grid md:grid-cols-3 gap-12">

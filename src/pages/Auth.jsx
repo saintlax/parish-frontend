@@ -13,7 +13,7 @@ export default function Auth({ mode = 'login' }) {
     e.preventDefault();
     // In a real app, you'd call: const res = await axios.post('/api/auth/login', formData);
     // For now, let's mock a successful login:
-    const mockUser = { fullName: formData.fullName || 'Parishioner', email: formData.email, role: 'parishoner' };
+    const mockUser = { fullName: formData.fullName || 'Parishioner', email: formData.email, role: 'admin' };
     const mockToken = '12345abcde';
     
     login(mockUser, mockToken);
