@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider, Outlet } from 'react-router-dom';
+import { createBrowserRouter, RouterProvider, Outlet, Navigate } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Home from './pages/Home';
@@ -9,7 +9,9 @@ import LiturgyDebugger from './components/ui/LiturgyDebugger';
 import Records from './pages/Records';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
-
+import Auth from './pages/Auth';
+import AdminDashboard from './pages/AdminDashboard';
+import AdminRoute from './components/auth/AdminRoute';
 // This Layout component ensures the Navbar/Footer are always present
 const RootLayout = () => {
   const { colorClass, name } = useLiturgy();
@@ -30,7 +32,12 @@ const RootLayout = () => {
   );
 };
 
-const router = createBrowserRouter([
+const ProtectedRoute = ({ children }) => {
+  const token = localStorage.getItem('parish_token');
+  return token ? children : <Navigate to="/register" />;
+};
+
+export const router = createBrowserRouter([
   {
     path: "/",
     element: <RootLayout />,
@@ -40,9 +47,18 @@ const router = createBrowserRouter([
       { path: "homilies", element: <Homilies /> },
       { path: "records", element: <Records /> },
       { path: "register", element: <Register /> },
-      { path: "dashboard", element: <Dashboard /> },
+      { path: "dashboard", element: <ProtectedRoute><Dashboard /></ProtectedRoute> },
+      { path: "login", element: <Auth mode="login" /> },
     ],
   },
+  { 
+    path: "admin", 
+    element: (
+      <AdminRoute>
+        <AdminDashboard />
+      </AdminRoute>
+    ) 
+  }
 ]);
 
 export default function App() {
