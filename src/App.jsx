@@ -12,6 +12,7 @@ import Dashboard from './pages/Dashboard';
 import Auth from './pages/Auth';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminRoute from './components/auth/AdminRoute';
+import BookMass from './pages/BookMass';
 // This Layout component ensures the Navbar/Footer are always present
 const RootLayout = () => {
   const { colorClass, name } = useLiturgy();
@@ -49,6 +50,7 @@ export const router = createBrowserRouter([
       { path: "register", element: <Register /> },
       { path: "dashboard", element: <ProtectedRoute><Dashboard /></ProtectedRoute> },
       { path: "login", element: <Auth mode="login" /> },
+      { path: "book-mass", element: <BookMass /> }
     ],
   },
   { 

@@ -51,7 +51,7 @@ export default function Records() {
             <p className="text-sm text-stone-700 mb-4">
               Having trouble finding a date? Contact our Parish Secretary.
             </p>
-            <p className="font-bold text-primary">office@stjudeparish.org</p>
+            <p className="font-bold text-primary">office@queenoftheholyrosary.org</p>
             <p className="text-xs text-stone-400 mt-1">Mon-Fri, 9:00 AM - 4:00 PM</p>
           </div>
         </div>
