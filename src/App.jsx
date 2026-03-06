@@ -13,6 +13,7 @@ import Auth from './pages/Auth';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminRoute from './components/auth/AdminRoute';
 import BookMass from './pages/BookMass';
+import AdminContent from './pages/AdminContent';
 // This Layout component ensures the Navbar/Footer are always present
 const RootLayout = () => {
   const { colorClass, name } = useLiturgy();
@@ -60,7 +61,15 @@ export const router = createBrowserRouter([
         <AdminDashboard />
       </AdminRoute>
     ) 
-  }
+  },
+  {
+    path: "admin/content", // Dedicated path for the CMS
+    element: (
+      <AdminRoute>
+        <AdminContent />
+      </AdminRoute>
+    ),
+  },
 ]);
 
 export default function App() {

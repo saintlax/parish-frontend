@@ -11,14 +11,14 @@ export default function Navbar() {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     // Helper to determine active link state
-    const isActive = (path) => location.pathname === path 
-        ? 'text-primary' 
+    const isActive = (path) => location.pathname === path
+        ? 'text-primary'
         : 'text-stone-600 hover:text-primary';
 
     return (
         <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-100">
             <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-                
+
                 {/* Logo & Brand */}
                 <Link to="/" className="flex items-center gap-3 group shrink-0">
                     <div className="bg-primary/10 p-2 rounded-xl group-hover:bg-primary/20 transition-colors">
@@ -39,48 +39,48 @@ export default function Navbar() {
                     <div className="flex items-center gap-6 border-r border-stone-200 pr-8">
                         <Link to="/" className={`${isActive('/')} transition-colors`}>Home</Link>
                         <Link to="/schedule" className={`${isActive('/schedule')} transition-colors`}>Mass</Link>
-                        
+
                         {/* <Link to="/homilies" className={`${isActive('/homilies')} transition-colors`}>Homilies</Link> */}
 
-{/* Spiritual Life Dropdown */}
-<div 
-                        className="relative group py-4"
-                        onMouseEnter={() => setIsSpiritualOpen(true)}
-                        onMouseLeave={() => setIsSpiritualOpen(false)}
-                    >
-                        <button className="flex items-center gap-1 text-stone-600 group-hover:text-primary transition-colors cursor-default">
-                            Spiritual Life <ChevronDown size={16} className={`transition-transform duration-300 ${isSpiritualOpen ? 'rotate-180' : ''}`} />
-                        </button>
+                        {/* Spiritual Life Dropdown */}
+                        <div
+                            className="relative group py-4"
+                            onMouseEnter={() => setIsSpiritualOpen(true)}
+                            onMouseLeave={() => setIsSpiritualOpen(false)}
+                        >
+                            <button className="flex items-center gap-1 text-stone-600 group-hover:text-primary transition-colors cursor-default">
+                                Spiritual Life <ChevronDown size={16} className={`transition-transform duration-300 ${isSpiritualOpen ? 'rotate-180' : ''}`} />
+                            </button>
 
-                        {/* Dropdown Menu */}
-                        <div className={`absolute top-full left-0 w-64 bg-white rounded-2xl shadow-xl border border-stone-100 p-2 transition-all duration-300 origin-top ${isSpiritualOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'}`}>
-                            <Link to="/register" className="flex items-center gap-3 p-3 rounded-xl hover:bg-stone-50 transition-colors group/item">
-                                <div className="p-2 bg-primary/10 rounded-lg group-hover/item:bg-primary/20">
-                                    <Sparkles size={18} className="text-primary" />
-                                </div>
-                                <div>
-                                    <p className="text-sm font-bold text-stone-900">Sacraments</p>
-                                    <p className="text-[10px] text-stone-400 uppercase tracking-tighter font-bold">Baptism, Marriage, etc.</p>
-                                </div>
-                            </Link>
-
-                            <Link to="/book-mass" className="flex items-center gap-3 p-3 rounded-xl hover:bg-stone-50 transition-colors group/item">
-                                <div className="p-2 bg-amber-100 rounded-lg group-hover/item:bg-amber-200">
-                                    <BookOpen size={18} className="text-amber-600" />
-                                </div>
-                                <div>
-                                    <p className="text-sm font-bold text-stone-900">Mass Intentions</p>
-                                    <p className="text-[10px] text-stone-400 uppercase tracking-tighter font-bold">Book a Stipend</p>
-                                </div>
-                            </Link>
-
-                            <div className="mt-2 pt-2 border-t border-stone-50 px-3">
-                                <Link to="/homilies" className="text-xs font-bold text-stone-400 hover:text-primary py-2 block transition-colors">
-                                    View Recent Homilies →
+                            {/* Dropdown Menu */}
+                            <div className={`absolute top-full left-0 w-64 bg-white rounded-2xl shadow-xl border border-stone-100 p-2 transition-all duration-300 origin-top ${isSpiritualOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'}`}>
+                                <Link to="/register" className="flex items-center gap-3 p-3 rounded-xl hover:bg-stone-50 transition-colors group/item">
+                                    <div className="p-2 bg-primary/10 rounded-lg group-hover/item:bg-primary/20">
+                                        <Sparkles size={18} className="text-primary" />
+                                    </div>
+                                    <div>
+                                        <p className="text-sm font-bold text-stone-900">Sacraments</p>
+                                        <p className="text-[10px] text-stone-400 uppercase tracking-tighter font-bold">Baptism, Marriage, etc.</p>
+                                    </div>
                                 </Link>
+
+                                <Link to="/book-mass" className="flex items-center gap-3 p-3 rounded-xl hover:bg-stone-50 transition-colors group/item">
+                                    <div className="p-2 bg-amber-100 rounded-lg group-hover/item:bg-amber-200">
+                                        <BookOpen size={18} className="text-amber-600" />
+                                    </div>
+                                    <div>
+                                        <p className="text-sm font-bold text-stone-900">Mass Intentions</p>
+                                        <p className="text-[10px] text-stone-400 uppercase tracking-tighter font-bold">Book a Stipend</p>
+                                    </div>
+                                </Link>
+
+                                <div className="mt-2 pt-2 border-t border-stone-50 px-3">
+                                    <Link to="/homilies" className="text-xs font-bold text-stone-400 hover:text-primary py-2 block transition-colors">
+                                        View Recent Homilies →
+                                    </Link>
+                                </div>
                             </div>
                         </div>
-                    </div>
                         <Link to="/records" className={`${isActive('/records')} transition-colors`}>Records</Link>
                         <Link to="/register" className={`${isActive('/register')} transition-colors`}>Sacraments</Link>
                     </div>
@@ -91,9 +91,20 @@ export default function Navbar() {
                             <div className="flex items-center gap-4">
                                 {/* Admin Specific Link */}
                                 {user.role === 'admin' && (
-                                    <Link to="/admin" className="flex items-center gap-2 text-red-600 bg-red-50 px-4 py-2 rounded-full text-sm font-bold hover:bg-red-100 transition-colors">
+                                    <>
+                                        {/* <Link to="/admin" className="flex items-center gap-2 text-red-600 bg-red-50 px-4 py-2 rounded-full text-sm font-bold hover:bg-red-100 transition-colors">
                                         <LayoutDashboard size={16} /> Admin
-                                    </Link>
+                                    </Link> */}
+                                        <div className="flex gap-2">
+                                            <Link to="/admin" className="text-red-600 font-bold bg-red-50 px-4 py-1 rounded-full text-xs">
+                                                Dashboard
+                                            </Link>
+                                            <Link to="/admin/content" className="text-stone-600 font-bold bg-stone-100 px-4 py-1 rounded-full text-xs">
+                                                CMS
+                                            </Link>
+                                        </div>
+                                    </>
+
                                 )}
 
                                 {/* Parishioner/User Profile */}
@@ -123,7 +134,7 @@ export default function Navbar() {
                 </div>
 
                 {/* Mobile Menu Button */}
-                <button 
+                <button
                     className="xl:hidden p-2 text-stone-600"
                     onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 >

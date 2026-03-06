@@ -1,4 +1,5 @@
-import { Users, FileText, Calendar, Bell } from 'lucide-react';
+import { Users, FileText, Calendar, Bell, Settings, FileEdit, } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import PrayerModeration from '../components/admin/PrayerModeration';
 export default function AdminDashboard() {
     const stats = [
@@ -10,6 +11,12 @@ export default function AdminDashboard() {
     return (
         <div className="max-w-7xl mx-auto py-12 px-6">
             <h1 className="text-3xl font-serif mb-8">Parish Administration</h1>
+            <Link
+                to="/admin/content"
+                className="flex items-center gap-2 bg-stone-900 text-white px-6 py-3 rounded-xl font-bold hover:bg-stone-800 transition-all"
+            >
+                <FileEdit size={18} /> Edit Website Content
+            </Link>
 
             {/* Quick Stats */}
             <div className="grid md:grid-cols-3 gap-6 mb-12">
